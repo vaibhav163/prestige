@@ -19,7 +19,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PHONE_DISPLAY = "+91 87997 56026"
 PHONE_HREF = "tel:+918799756026"
 WA_BASE = "https://wa.me/918799756026?text="
-BASE_URL_PLACEHOLDER = "https://prestigeprojectindia.com"
+BASE_URL = "https://prestigeprojectindia.com"
+BASE_URL_PLACEHOLDER = BASE_URL  # legacy alias used in schema builders
+SITE_NAME = "Prestige Project India"
+LASTMOD = "2027-01-01"
 
 # Load data directly from data.js (single source of truth)
 NODE_SCRIPT = r"""
@@ -63,30 +66,30 @@ def build_project_gallery(p):
     primary = (p["image"], f"{p['shortName']} — Overview")
     if p["type"] == "commercial":
         pool = [
-            ("assets/proj-commercial.jpg", "Prestige Trade Tower, Bengaluru"),
-            ("assets/proj-ubcity.jpg", "UB City Luxury Complex"),
-            ("assets/proj-forum.jpg", "Forum Mall Retail Destination"),
-            ("assets/proj-kingfisher.jpg", "Kingfisher Towers Precinct"),
-            ("assets/proj-noida-metro.jpg", "Urban Metro & Retail Corridor"),
-            ("assets/gallery-lobby.jpg", "Double-Height Arrival Lobby"),
+            ("assets/proj-commercial.jpg", "Commercial tower — illustrative view"),
+            ("assets/proj-ubcity.jpg", "UB City, Bengaluru — Prestige commercial landmark"),
+            ("assets/proj-forum.jpg", "Forum retail — illustrative view"),
+            ("assets/proj-kingfisher.jpg", "Luxury tower elevation — illustrative view"),
+            ("assets/proj-noida-metro.jpg", "Metro & urban corridor — illustrative view"),
+            ("assets/gallery-lobby.jpg", "Arrival lobby — illustrative view"),
         ]
     elif p["type"] == "township":
         pool = [
-            ("assets/proj-bengaluru.jpg", "Prestige Shantiniketan Township"),
-            ("assets/proj-kingfisher.jpg", "Kingfisher Towers Glass Facade"),
-            ("assets/proj-forum.jpg", "Forum Mall Retail Ecosystem"),
-            ("assets/proj-noida-metro.jpg", "High-Rise & Metro Connectivity"),
-            ("assets/gallery-living.jpg", "Residence Living & Dining Suite"),
-            ("assets/gallery-balcony.jpg", "Private Deck & Sunset Views"),
+            ("assets/proj-bengaluru.jpg", "Township landscaping — illustrative view"),
+            ("assets/proj-kingfisher.jpg", "Tower facade — illustrative view"),
+            ("assets/proj-forum.jpg", "Retail ecosystem — illustrative view"),
+            ("assets/proj-noida-metro.jpg", "High-rise & metro — illustrative view"),
+            ("assets/gallery-living.jpg", "Living & dining — illustrative view"),
+            ("assets/gallery-balcony.jpg", "Private deck — illustrative view"),
         ]
     else:
         pool = [
-            ("assets/proj-bengaluru.jpg", "Prestige Township Landscaping"),
-            ("assets/proj-kingfisher.jpg", "Prestige Luxury Tower Elevation"),
-            ("assets/proj-skyline-aerial.jpg", "Evening High-Rise Skyline"),
-            ("assets/proj-noida-metro.jpg", "Metro & Urban Connectivity"),
-            ("assets/gallery-living.jpg", "Residence Living & Dining Suite"),
-            ("assets/gallery-balcony.jpg", "Private Balcony & Green Vistas"),
+            ("assets/proj-bengaluru.jpg", "Township landscaping — illustrative view"),
+            ("assets/proj-kingfisher.jpg", "Tower elevation — illustrative view"),
+            ("assets/proj-skyline-aerial.jpg", "Evening skyline — illustrative view"),
+            ("assets/proj-noida-metro.jpg", "Metro connectivity — illustrative view"),
+            ("assets/gallery-living.jpg", "Living & dining — illustrative view"),
+            ("assets/gallery-balcony.jpg", "Balcony & green views — illustrative view"),
         ]
     items = [primary]
     seen = {primary[0]}
@@ -385,6 +388,8 @@ def header_html(prefix, active_nav=""):
         {nav_link(f'{prefix}index.html', 'Home', 'home')}
         {nav_link(f'{prefix}projects/index.html', 'Projects', 'projects')}
         {nav_link(f'{prefix}corridors/index.html', 'Corridors', 'corridors')}
+        {nav_link(f'{prefix}residential-projects/index.html', 'Residential', 'residential')}
+        {nav_link(f'{prefix}commercial-projects/index.html', 'Commercial', 'commercial')}
         {nav_link(f'{prefix}blogs/index.html', 'Blogs', 'blogs')}
         {nav_link(f'{prefix}index.html#compare', 'Compare', 'compare')}
         <a class="mobile-nav-phone" href="{PHONE_HREF}">{ICONS['phone']} {PHONE_DISPLAY}</a>
@@ -445,6 +450,12 @@ def footer_html(prefix):
             <li><a href="{prefix}blogs/index.html">Blogs &amp; Insights</a></li>
             <li><a href="{prefix}index.html#legacy">Track Record</a></li>
             <li><a href="{prefix}index.html#faq">FAQs</a></li>
+            <li><a href="{prefix}2-bhk-flats/index.html">2 BHK Flats</a></li>
+            <li><a href="{prefix}3-bhk-flats/index.html">3 BHK Flats</a></li>
+            <li><a href="{prefix}4-bhk-flats/index.html">4 BHK Flats</a></li>
+            <li><a href="{prefix}5-bhk-flats/index.html">5 BHK Flats</a></li>
+            <li><a href="{prefix}residential-projects/index.html">Residential Projects</a></li>
+            <li><a href="{prefix}commercial-projects/index.html">Commercial Projects</a></li>
           </ul>
         </nav>
 
@@ -567,10 +578,12 @@ def widgets_and_modals_html(selected_id="prestige-bougainvillea-gardens"):
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>"""
 
-def head_html(title, desc, prefix, og_image="assets/hero-sec150.jpg", schema_obj=None):
+def head_html(title, desc, prefix, og_image="assets/hero-sec150.jpg", schema_obj=None, canonical_path="/", og_type="website"):
     schema_block = ""
     if schema_obj:
         schema_block = f'\n  <script type="application/ld+json">\n{json.dumps(schema_obj, indent=2, ensure_ascii=False)}\n  </script>'
+    canonical = f"{BASE_URL}{canonical_path}"
+    og_img_abs = og_image if og_image.startswith("http") else f"{BASE_URL}/{og_image}"
     return f"""<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -578,24 +591,32 @@ def head_html(title, desc, prefix, og_image="assets/hero-sec150.jpg", schema_obj
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#121A17" />
-  <!-- Set canonical & og:url to your live domain before deploying -->
-  <meta property="og:type" content="website" />
+  <link rel="canonical" href="{canonical}" />
+  <link rel="alternate" hreflang="en-IN" href="{canonical}" />
+  <link rel="alternate" hreflang="x-default" href="{canonical}" />
+  <meta property="og:type" content="{og_type}" />
   <meta property="og:locale" content="en_IN" />
-  <meta property="og:site_name" content="Prestige Group" />
+  <meta property="og:site_name" content="{SITE_NAME}" />
+  <meta property="og:url" content="{canonical}" />
   <meta property="og:title" content="{e(title)}" />
   <meta property="og:description" content="{e(desc)}" />
-  <meta property="og:image" content="{prefix}{e(og_image)}" />
+  <meta property="og:image" content="{og_img_abs}" />
+  <meta property="og:image:alt" content="{e(title)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{e(title)}" />
   <meta name="twitter:description" content="{e(desc)}" />
-  <meta name="twitter:image" content="{prefix}{e(og_image)}" />
-  <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA}" />
+  <meta name="twitter:image" content="{og_img_abs}" />
+  <link rel="icon" href="{prefix}favicon.ico?v=20270101" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{prefix}favicon-32x32.png?v=20270101" />
+  <link rel="icon" type="image/png" sizes="16x16" href="{prefix}favicon-16x16.png?v=20270101" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{prefix}apple-touch-icon.png?v=20270101" />
+  <link rel="manifest" href="{prefix}site.webmanifest?v=20270101" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{prefix}styles.css?v=20261231b" />{schema_block}
+  <link rel="stylesheet" href="{prefix}styles.css?v=20270101" />{schema_block}
 </head>"""
 
 def project_card_static(p, prefix, is_lead=False):
@@ -674,9 +695,11 @@ def build_home():
         "@graph": [
             {
                 "@type": "WebSite",
-                "name": "Prestige Group",
-                "description": "Residential, township, retail, and commercial developments by Prestige Group across India.",
-                "inLanguage": "en-IN"
+                "name": SITE_NAME,
+                "url": f"{BASE_URL}/",
+                "description": "Independent channel-partner guide to Prestige Group residential, township, retail and commercial projects across India. Not the official Prestige website.",
+                "inLanguage": "en-IN",
+                "publisher": {"@type": "Organization", "name": SITE_NAME, "url": f"{BASE_URL}/", "telephone": "+91-8799756026", "logo": f"{BASE_URL}/android-chrome-512x512.png"}
             },
             {
                 "@type": "ItemList",
@@ -700,11 +723,12 @@ def build_home():
 
     blogs_html = "\n".join(blog_card_static(b, "") for b in BLOGS)
     out = f"""{head_html(
-        'Prestige Group Projects — Residential, Townships & India',
-        'Explore Prestige Group developments across Delhi NCR, Bengaluru, Mumbai, Hyderabad, Chennai & Goa with RERA status and pricing. Call +91 87997 56026.',
+        'Prestige Projects in Noida & Gurugram | Channel Partner',
+        'Prestige projects in Noida, Indirapuram, Gurugram, Bengaluru & Mumbai — 2, 3, 4 & 5 BHK flats, RERA status, price on request. Call 8799756026.',
         '',
         'assets/hero-sec150.jpg',
-        schema
+        schema,
+        canonical_path='/'
     )}
 <body>
 {header_html('', 'home')}
@@ -906,7 +930,29 @@ def build_home():
       </div>
     </section>
 
-    <section class="section" id="insights" aria-labelledby="insightsHeading">
+    <section class="section" id="categories" aria-labelledby="categoriesHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker">Browse by Configuration</div>
+            <h2 class="section-title" id="categoriesHeading">Prestige Flats &amp; Projects by Category</h2>
+          </div>
+          <p class="section-desc">Jump straight to the configuration you are looking for — every category page lists only real matching projects with RERA status.</p>
+        </div>
+        <nav aria-label="Project categories">
+          <ul class="footer-links" style="columns:3; max-width:900px; font-size:16px; line-height:2;">
+            <li><a href="2-bhk-flats/index.html">2 BHK Flats</a></li>
+            <li><a href="3-bhk-flats/index.html">3 BHK Flats</a></li>
+            <li><a href="4-bhk-flats/index.html">4 BHK Flats</a></li>
+            <li><a href="5-bhk-flats/index.html">5 BHK Flats</a></li>
+            <li><a href="residential-projects/index.html">Residential Projects</a></li>
+            <li><a href="commercial-projects/index.html">Commercial Projects</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="insights" aria-labelledby="insightsHeading">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -938,8 +984,8 @@ def build_home():
   </main>
 {footer_html('')}
 {widgets_and_modals_html('prestige-bougainvillea-gardens')}
-  <script src="data.js?v=20261231b" defer></script>
-  <script src="app.js?v=20261231b" defer></script>
+  <script src="data.js?v=20270101" defer></script>
+  <script src="app.js?v=20270101" defer></script>
 </body>
 </html>
 """
@@ -961,11 +1007,12 @@ def build_projects_index():
         ]
     }
     out = f"""{head_html(
-        'All Prestige Projects — Noida Expressway, NCR & India',
-        'Browse all 16 Prestige Group project pages led by Sector 150 Noida Expressway, The Prestige City Indirapuram NH-24, Gurugram & Pan-India landmarks.',
+        'All Prestige Projects | Residential & Commercial Projects',
+        'All 16 Prestige Group projects — Noida Sector 150, Indirapuram, Gurugram, Bengaluru, Mumbai, Hyderabad, Chennai & Goa. Call 8799756026.',
         '../',
         'assets/corridor-aerial.jpg',
-        schema
+        schema,
+        canonical_path='/projects/'
     )}
 <body>
 {header_html('../', 'projects')}
@@ -1016,7 +1063,7 @@ def build_projects_index():
   </main>
 {footer_html('../')}
 {widgets_and_modals_html('prestige-bougainvillea-gardens')}
-  <script src="../shared.js?v=20261231b" defer></script>
+  <script src="../shared.js?v=20270101" defer></script>
 </body>
 </html>
 """
@@ -1032,8 +1079,16 @@ def build_project_pages():
         if len(related) < 3:
             related += [x for x in PROJECTS if x["id"] != p["id"] and x not in related][:3 - len(related)]
 
-        title = f"{p['shortName']} ({p['city']}) — Price, RERA & Guide"[:60]
-        desc = f"{p['name']} at {p['microLocation']}: {p['configSummary']}, {p['priceDisplay']}, RERA: {p['reraNumber']}. Call {PHONE_DISPLAY}."[:158]
+        title = f"{p['name']}, {p['microLocation'].split(',')[0]} — {', '.join(p['configs'][:3])} | Price & RERA"
+        if len(title) > 64:
+            title = f"{p['name']} — {', '.join(p['configs'][:3])} | Price & RERA"
+        if len(title) > 64:
+            title = f"{p['shortName']} — {', '.join(p['configs'][:3])} | Price & RERA"
+        price_txt = p['priceDisplay'] if 'On Request' in p['priceDisplay'] else f"indicative {p['priceDisplay']}"
+        rera_txt = f"RERA {p['reraNumber']}" if p.get('reraVerified') else "RERA status — verify on state RERA portal"
+        desc = f"{p['name']}, {p['microLocation']}: {', '.join(p['configs'])}, {price_txt}, {rera_txt}. Call {PHONE_DISPLAY}."
+        if len(desc) > 158:
+            desc = f"{p['name']}, {p['city']}: {', '.join(p['configs'])}, {price_txt}, {rera_txt}. Call {PHONE_DISPLAY}." 
 
         schema = {
             "@context": "https://schema.org",
@@ -1047,11 +1102,15 @@ def build_project_pages():
                     ]
                 },
                 {
-                    "@type": "Place",
+                    "@type": "Place" if p["type"] == "commercial" else "ApartmentComplex",
                     "name": p["name"],
                     "description": p["overview"],
+                    "url": f"{BASE_URL}/projects/{p['id']}/",
+                    "image": f"{BASE_URL}/{p['image']}",
+                    **({"identifier": p["reraNumber"]} if p.get("reraVerified") else {}),
                     "address": {
                         "@type": "PostalAddress",
+                        "streetAddress": p["microLocation"],
                         "addressLocality": p["city"],
                         "addressCountry": "IN"
                     }
@@ -1083,7 +1142,7 @@ def build_project_pages():
         gallery_items = build_project_gallery(p)
         gallery_html = "\n".join(
             f'''<button class="gallery-tile" type="button" data-gallery-idx="{idx}" data-gallery-src="{prefix}{e(src)}" data-gallery-cap="{e(cap)}" aria-label="Open photo: {e(cap)}">
-                  <img src="{prefix}{e(src)}" width="756" height="567" alt="{e(p['name'])} — {e(cap)}" loading="lazy" decoding="async" />
+                  <img src="{prefix}{e(src)}" width="756" height="567" alt="{e(cap) if idx else e(p['name']) + ' — ' + e(cap)}" loading="lazy" decoding="async" />
                   <span class="gallery-tile-expand" aria-hidden="true">{ICONS['expand']}</span>
                   <span class="gallery-tile-cap">{e(cap)}</span>
                 </button>'''
@@ -1091,7 +1150,7 @@ def build_project_pages():
         )
         wa_msg = f"Hi, please share official floor plans, price sheet & RERA status for {p['name']} ({p['microLocation']})."
 
-        out = f"""{head_html(title, desc, prefix, p['image'], schema)}
+        out = f"""{head_html(title, desc, prefix, p['image'], schema, canonical_path="/projects/"+p["id"]+"/")}
 <body data-project-name="{e(p['name'])}">
 {header_html(prefix, 'projects')}
   <main id="main-content">
@@ -1142,6 +1201,14 @@ def build_project_pages():
                 <span class="rera-left {rera_cls}">{rera_icon}<span style="font-size:12.5px; color:var(--obsidian);"><strong>{e(p['reraNumber'])}</strong> — {e(p['reraNote'])}</span></span>
                 {f'<button class="copy-rera-btn" type="button" data-copy-rera="{e(p["reraNumber"])}">Copy ID</button>' if p.get("reraVerified") else ''}
               </div>
+            </div>
+
+            <div class="content-card">
+              <h2>Browse Similar Options</h2>
+              <nav aria-label="Project categories"><ul class="footer-links" style="columns:2; line-height:2;">
+                {''.join(f'<li><a href="{prefix}{c["slug"]}/index.html">{e(c["name"])}</a></li>' for c in CATEGORIES if c["match"](p))}
+                <li><a href="{prefix}projects/index.html">All Prestige Projects</a></li>
+              </ul></nav>
             </div>
 
             <div class="content-card">
@@ -1228,7 +1295,7 @@ def build_project_pages():
   </main>
 {footer_html(prefix)}
 {widgets_and_modals_html(p['id'])}
-  <script src="{prefix}shared.js?v=20261231b" defer></script>
+  <script src="{prefix}shared.js?v=20270101" defer></script>
 </body>
 </html>
 """
@@ -1245,11 +1312,12 @@ def build_blogs():
         ]
     }
     index_out = f"""{head_html(
-        'Prestige Blogs — Insights, RERA & Buyer Guides',
-        'In-depth Delhi NCR real estate guides covering Sector 150 Noida Expressway, UP-RERA verification, and Indirapuram NH-24 vs Noida comparisons.',
+        'Prestige Project Blogs — RERA, Noida & Buyer Guides',
+        'Buyer guides on Sector 150 Noida Expressway, UP-RERA verification and Indirapuram NH-24 vs Noida Expressway for Prestige Group homebuyers.',
         '../',
         'assets/corridor-aerial.jpg',
-        schema
+        schema,
+        canonical_path='/blogs/'
     )}
 <body>
 {header_html('../', 'blogs')}
@@ -1272,7 +1340,7 @@ def build_blogs():
   </main>
 {footer_html('../')}
 {widgets_and_modals_html('prestige-bougainvillea-gardens')}
-  <script src="../shared.js?v=20261231b" defer></script>
+  <script src="../shared.js?v=20270101" defer></script>
 </body>
 </html>
 """
@@ -1302,12 +1370,16 @@ def build_blogs():
                     "headline": b["title"],
                     "description": b["seo_desc"],
                     "datePublished": b["date"],
+                    "dateModified": b["date"],
                     "inLanguage": "en-IN",
-                    "image": f"{BASE_URL_PLACEHOLDER}/{b['image']}"
+                    "mainEntityOfPage": f"{BASE_URL}/blogs/{b['slug']}/",
+                    "author": {"@type": "Organization", "name": SITE_NAME, "url": f"{BASE_URL}/"},
+                    "publisher": {"@type": "Organization", "name": SITE_NAME, "url": f"{BASE_URL}/", "logo": f"{BASE_URL}/android-chrome-512x512.png"},
+                    "image": f"{BASE_URL}/{b['image']}"
                 }
             ]
         }
-        art_out = f"""{head_html(b['seo_title'], b['seo_desc'], prefix, b['image'], schema_art)}
+        art_out = f"""{head_html(b['seo_title'], b['seo_desc'], prefix, b['image'], schema_art, canonical_path="/blogs/"+b["slug"]+"/", og_type='article')}
 <body>
 {header_html(prefix, 'blogs')}
   <main id="main-content">
@@ -1366,7 +1438,7 @@ def build_blogs():
   </main>
 {footer_html(prefix)}
 {widgets_and_modals_html('prestige-bougainvillea-gardens')}
-  <script src="{prefix}shared.js?v=20261231b" defer></script>
+  <script src="{prefix}shared.js?v=20270101" defer></script>
 </body>
 </html>
 """
@@ -1417,11 +1489,12 @@ def build_corridors_page():
     }
 
     out = f"""{head_html(
-        'Key Growth Corridors — Noida Expy, NH-24 & Gurugram',
-        'Explore Prestige projects across Noida–Greater Noida Expressway (Sec 150), NH-24 Indirapuram, Yamuna Expressway outlook, and Gurugram.',
+        'Prestige Projects by Corridor — Noida, NH-24 & Gurugram',
+        'Prestige Group projects across Noida–Greater Noida Expressway Sector 150, NH-24 Indirapuram, Yamuna Expressway outlook and Gurugram, with RERA status.',
         prefix,
         'assets/corridor-aerial.jpg',
-        schema
+        schema,
+        canonical_path='/corridors/'
     )}
 <body data-project-name="Delhi NCR Expressway Corridors">
 {header_html(prefix, 'corridors')}
@@ -1505,11 +1578,122 @@ def build_corridors_page():
   </main>
 {footer_html(prefix)}
 {widgets_and_modals_html('prestige-bougainvillea-gardens')}
-  <script src="{prefix}shared.js?v=20261231b" defer></script>
+  <script src="{prefix}shared.js?v=20270101" defer></script>
 </body>
 </html>
 """
     write_file("corridors/index.html", out)
+
+
+CATEGORIES = [
+    {"slug": "2-bhk-flats", "name": "2 BHK Flats", "match": lambda p: "2 BHK" in p["configs"],
+     "intro": "Compare every Prestige Group project on this website that offers 2 BHK flats. Each project card shows its location, configuration, indicative price or Price on Request, and current RERA status, and every card opens a dedicated project page with highlights, connectivity and FAQs. Prices marked indicative are subject to change — request the latest cost sheet and floor plan on call or WhatsApp before booking, and verify the active RERA registration on the respective state RERA portal."},
+    {"slug": "3-bhk-flats", "name": "3 BHK Flats", "match": lambda p: "3 BHK" in p["configs"],
+     "intro": "Compare every Prestige Group project on this website that offers 3 BHK flats, from NCR townships to Bengaluru, Mumbai, Hyderabad, Chennai and Goa. Each card shows location, configuration, indicative price or Price on Request, and RERA status, and opens a dedicated project page with highlights, connectivity and FAQs. Request the latest cost sheet and floor plan on call or WhatsApp, and verify the active RERA registration on the respective state RERA portal before booking."},
+    {"slug": "4-bhk-flats", "name": "4 BHK Flats", "match": lambda p: "4 BHK" in p["configs"],
+     "intro": "Compare every Prestige Group project on this website that offers 4 BHK flats for larger families and upgraders. Each card shows location, configuration, indicative price or Price on Request, and RERA status, and opens a dedicated project page with highlights, connectivity and FAQs. Request the latest cost sheet, floor plan and payment plan on call or WhatsApp, and verify the active RERA registration on the respective state RERA portal before booking."},
+    {"slug": "5-bhk-flats", "name": "5 BHK Flats", "match": lambda p: "5 BHK" in p["configs"],
+     "intro": "Compare every Prestige Group project on this website that offers 5 BHK flats and large-format luxury residences. Each card shows location, configuration, indicative price or Price on Request, and RERA status, and opens a dedicated project page with highlights, connectivity and FAQs. Availability in this segment is limited — request current inventory, floor plans and cost sheets on call or WhatsApp, and verify RERA registration on the state portal before booking."},
+    {"slug": "residential-projects", "name": "Residential Projects", "match": lambda p: p["type"] in ("residential", "township"),
+     "intro": "Browse all Prestige Group residential projects and integrated townships listed on this independent channel-partner website — 2, 3, 4 and 5 BHK flats across Noida, Indirapuram, Gurugram, Bengaluru, Mumbai, Hyderabad, Chennai and Goa. Every project opens its own page with configuration, indicative price or Price on Request, RERA status, connectivity and FAQs. Verify active RERA registration on the respective state portal and request the latest cost sheet before booking."},
+    {"slug": "commercial-projects", "name": "Commercial Projects", "match": lambda p: p["type"] == "commercial",
+     "intro": "Browse Prestige Group commercial projects listed on this independent channel-partner website, including Forum retail destinations and the wider tech-park, office and hospitality portfolio. Commercial availability, leasing terms and phase timelines are shared on request — call or WhatsApp for current details, and verify statutory registrations for the specific asset before any financial commitment."},
+]
+
+def category_faqs(cat, matches):
+    names = ", ".join(p["name"] for p in matches[:5])
+    more = f" and {len(matches) - 5} more listed below" if len(matches) > 5 else ""
+    return [
+        (f"How many {cat['name']} options are listed here?",
+         f"{len(matches)} Prestige Group project(s) on this website currently match {cat['name']}: {names}{more}. Open any project card for its dedicated page with configuration, RERA status and connectivity."),
+        (f"Are prices for these {cat['name']} final?",
+         f"No. Prices shown are indicative and subject to change, and several projects are Price on Request. Request the latest unit-wise cost sheet and floor plan on {PHONE_DISPLAY} before booking."),
+        ("Is this the official Prestige Group website?",
+         "No. This is an independent channel-partner information website, not the official corporate website of Prestige Estates Projects Ltd. Verify active RERA registration on the respective state RERA portal before making any financial commitment."),
+    ]
+
+def build_category_pages():
+    for cat in CATEGORIES:
+        matches = sorted([p for p in PROJECTS if cat["match"](p)], key=lambda x: x["priorityRank"])
+        prefix = "../"
+        faqs = category_faqs(cat, matches)
+        cards = "\n".join(project_card_static(p, prefix) for p in matches)
+        if not matches:
+            cards = f'''<div class="content-card"><h2>No matching projects right now</h2>
+            <p>No Prestige Group project on this website currently matches {e(cat['name'])}. Register your requirement and we will alert you when a matching launch is announced.</p>
+            <button class="btn btn-bronze" type="button" data-open-enquiry data-enquiry-intent="{e(cat['name'])} — Launch Alert">Register Requirement</button></div>'''
+        other_links = "\n".join(
+            f'<li><a href="{prefix}{c["slug"]}/index.html">{e(c["name"])}</a></li>'
+            for c in CATEGORIES if c["slug"] != cat["slug"])
+        faq_html = "\n".join(f"""
+          <div class="faq-item {'open' if idx == 0 else ''}">
+            <h3 style="margin:0;"><button class="faq-trigger" type="button" aria-expanded="{'true' if idx == 0 else 'false'}" aria-controls="catfaq-{idx}"><span>{e(q)}</span><span class="faq-icon" aria-hidden="true">+</span></button></h3>
+            <div class="faq-panel" id="catfaq-{idx}" {'style="max-height:260px;"' if idx == 0 else ''}><p>{e(a)}</p></div>
+          </div>""" for idx, (q, a) in enumerate(faqs))
+        schema = {"@context": "https://schema.org", "@graph": [
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": cat["name"], "item": f"{BASE_URL}/{cat['slug']}/"}]},
+            {"@type": "ItemList", "name": f"Prestige Group {cat['name']}", "numberOfItems": len(matches),
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["name"], "url": f"{BASE_URL}/projects/{p['id']}/"} for i, p in enumerate(matches)]},
+            {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+        ]}
+        title = f"{cat['name']} | Prestige Group Projects — Price & RERA"
+        desc = f"{len(matches)} Prestige Group {cat['name'].lower()} options with location, configuration, indicative price / Price on Request and RERA status. Enquire on {PHONE_DISPLAY}."
+        og_img = matches[0]["image"] if matches else "assets/hero-sec150.jpg"
+        selected = matches[0]["id"] if matches else "prestige-bougainvillea-gardens"
+        out = f"""{head_html(title, desc, prefix, og_img, schema, canonical_path='/' + cat['slug'] + '/')}
+<body>
+{header_html(prefix, cat['slug'].split('-')[0] if cat['slug'].endswith('projects') else '')}
+  <main id="main-content">
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{prefix}index.html">Home</a><span class="sep">/</span><span aria-current="page">{e(cat['name'])}</span>
+        </nav>
+        <div class="section-kicker" style="color:#E7CCA0;">Prestige Group Projects</div>
+        <h1 class="subpage-title">{e(cat['name'])}</h1>
+        <p class="subpage-lead">{e(cat['intro'])}</p>
+        <div class="hero-cta-row">
+          <button class="btn btn-bronze" type="button" data-open-enquiry data-enquiry-project="{e(selected)}" data-enquiry-intent="{e(cat['name'])} — Price Sheet">Get Price Sheet</button>
+          <a class="btn btn-whatsapp" href="{WA_BASE}{quote('Hi, please share Prestige ' + cat['name'] + ' options with price and RERA status.')}" target="_blank" rel="noopener noreferrer">{ICONS['wa_sm']} WhatsApp</a>
+          <a class="btn btn-ghost-light" href="{PHONE_HREF}">{ICONS['phone']} {PHONE_DISPLAY}</a>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="result-count" aria-live="polite">Showing {len(matches)} projects</div>
+        <div class="projects-grid">{cards}</div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head"><div>
+          <div class="section-kicker">Browse More</div>
+          <h2 class="section-title">Explore Other Categories</h2>
+        </div></div>
+        <nav aria-label="Project categories"><ul class="footer-links" style="columns:2; max-width:640px;">{other_links}
+          <li><a href="{prefix}projects/index.html">All Projects</a></li>
+          <li><a href="{prefix}blogs/index.html">Blogs &amp; Buyer Guides</a></li>
+        </ul></nav>
+        <div class="section-head" style="margin-top:48px;"><div>
+          <div class="section-kicker">Common Questions</div>
+          <h2 class="section-title">{e(cat['name'])} — FAQs</h2>
+        </div></div>
+        <div class="faq-list">{faq_html}</div>
+      </div>
+    </section>
+  </main>
+{footer_html(prefix)}
+{widgets_and_modals_html(selected)}
+  <script src="{prefix}shared.js?v=20270101" defer></script>
+</body>
+</html>
+"""
+        write_file(f"{cat['slug']}/index.html", out)
+
 
 def build_sitemap_and_robots():
     urls = [
@@ -1521,20 +1705,38 @@ def build_sitemap_and_robots():
     for p in PROJECTS:
         prio = "0.9" if p["regionGroup"] == "ncr" else "0.7"
         urls.append((f"{BASE_URL_PLACEHOLDER}/projects/{p['id']}/", prio, "weekly"))
+    for c in CATEGORIES:
+        urls.append((f"{BASE_URL}/{c['slug']}/", "0.9", "weekly"))
     for b in BLOGS:
         urls.append((f"{BASE_URL_PLACEHOLDER}/blogs/{b['slug']}/", "0.8", "monthly"))
 
-    xml_items = "\n".join(
-        f"  <url><loc>{u}</loc><changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
-        for u, prio, freq in urls
-    )
+    img_by_url = {f"{BASE_URL}/projects/{p['id']}/": p for p in PROJECTS}
+    def _item(u, prio, freq):
+        proj = img_by_url.get(u)
+        img = ""
+        if proj:
+            img = (f"<image:image><image:loc>{BASE_URL}/{proj['image']}</image:loc>"
+                   f"<image:title>{e(proj['name'])} — {e(proj['microLocation'])}</image:title></image:image>")
+        return f"  <url><loc>{u}</loc><lastmod>{LASTMOD}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority>{img}</url>"
+    xml_items = "\n".join(_item(u, prio, freq) for u, prio, freq in urls)
     write_file(
         "sitemap.xml",
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{xml_items}\n</urlset>\n'
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n{xml_items}\n</urlset>\n'
     )
+    llms = [f"# {SITE_NAME}", "",
+            "> Independent channel-partner guide to Prestige Group projects in India. Not the official Prestige Estates website. Prices are indicative / Price on Request; verify RERA registration on the respective state RERA portal. Enquiries: +91 87997 56026 (call / WhatsApp).", "",
+            "## Categories"]
+    llms += [f"- [{c['name']}]({BASE_URL}/{c['slug']}/)" for c in CATEGORIES]
+    llms += ["", "## Projects"]
+    llms += [f"- [{p['name']}]({BASE_URL}/projects/{p['id']}/): {p['microLocation']}; {', '.join(p['configs'])}; {p['priceDisplay']}; RERA: {p['reraNumber']}" for p in PROJECTS]
+    llms += ["", "## Guides"]
+    llms += [f"- [{b['title']}]({BASE_URL}/blogs/{b['slug']}/)" for b in BLOGS]
+    write_file("llms.txt", "\n".join(llms) + "\n")
     write_file(
         "robots.txt",
-        f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL_PLACEHOLDER}/sitemap.xml\n"
+        "User-agent: *\nAllow: /\nAllow: /projects/\nAllow: /blogs/\nAllow: /corridors/\n"
+        + "".join(f"Allow: /{c['slug']}/\n" for c in CATEGORIES)
+        + f"\nSitemap: {BASE_URL}/sitemap.xml\n"
     )
 
 if __name__ == "__main__":
@@ -1543,5 +1745,6 @@ if __name__ == "__main__":
     build_corridors_page()
     build_project_pages()
     build_blogs()
+    build_category_pages()
     build_sitemap_and_robots()
-    print(f"Generated: 1 home + 1 projects index + 1 corridors page + {len(PROJECTS)} project pages + 1 blogs index + {len(BLOGS)} blog pages + sitemap.xml + robots.txt")
+    print(f"Generated: {len(CATEGORIES)} category pages + 1 home + 1 projects index + 1 corridors page + {len(PROJECTS)} project pages + 1 blogs index + {len(BLOGS)} blog pages + sitemap.xml + robots.txt")
