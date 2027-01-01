@@ -583,6 +583,7 @@ def head_html(title, desc, prefix, og_image="assets/hero-sec150.jpg", schema_obj
     if schema_obj:
         schema_block = f'\n  <script type="application/ld+json">\n{json.dumps(schema_obj, indent=2, ensure_ascii=False)}\n  </script>'
     canonical = f"{BASE_URL}{canonical_path}"
+    gsc_tag = '\n  <meta name="google-site-verification" content="tOMXxt2rh-XTOe3raIa4XZ9sXMNy76rN4lsZzmbj_8M" />' if canonical_path == "/" else ""
     og_img_abs = og_image if og_image.startswith("http") else f"{BASE_URL}/{og_image}"
     return f"""<!DOCTYPE html>
 <html lang="en-IN">
@@ -591,7 +592,7 @@ def head_html(title, desc, prefix, og_image="assets/hero-sec150.jpg", schema_obj
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />{gsc_tag}
   <meta name="theme-color" content="#121A17" />
   <link rel="canonical" href="{canonical}" />
   <link rel="alternate" hreflang="en-IN" href="{canonical}" />
