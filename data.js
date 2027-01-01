@@ -25,7 +25,7 @@ const HERO_SLIDES = [
     primaryAction: { label: 'Register Early Interest', projectId: 'prestige-bougainvillea-gardens', intent: 'Early Access & Price Sheet' },
     secondaryAction: { label: 'Explore Sector 150', projectId: 'prestige-bougainvillea-gardens' },
     image: 'assets/hero-sec150.jpg',
-    caption: 'Prestige Shantiniketan · Real Township Photo'
+    caption: 'Bougainvillea Gardens, Sector 150 · Artist Impression'
   },
   {
     id: 'indirapuram',
@@ -38,7 +38,7 @@ const HERO_SLIDES = [
     primaryAction: { label: 'Unlock Cost Sheet', projectId: 'oakwood-prestige-city', intent: 'Official Cost Sheet & Floor Plans' },
     secondaryAction: { label: 'Compare Township Phases', scrollTo: '#compare' },
     image: 'assets/hero-indirapuram.jpg',
-    caption: 'Noida–NCR Metro & Skyline · Real Photo'
+    caption: 'The Prestige City, Indirapuram · Artist Impression'
   },
   {
     id: 'expressway',

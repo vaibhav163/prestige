@@ -737,7 +737,7 @@ def build_home():
     <section class="hero" aria-label="Featured Prestige Developments">
       <div class="hero-slides" id="heroSlides">
         <div class="hero-slide active" data-slide="0">
-          <img class="hero-bg" src="assets/hero-sec150.jpg" width="1263" height="710" fetchpriority="high" alt="Prestige Shantiniketan integrated residential township and landscaped pool" />
+          <img class="hero-bg" src="assets/hero-sec150.jpg" width="1263" height="710" fetchpriority="high" alt="Prestige Bougainvillea Gardens Sector 150 Noida Expressway residential towers artist impression" />
           <div class="hero-scrim"></div>
           <div class="container hero-slide-container">
             <div class="hero-content">
