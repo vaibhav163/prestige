@@ -595,6 +595,13 @@ def head_html(title, desc, prefix, og_image="assets/hero-sec150.jpg", schema_obj
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCK9SJ9H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', 'GTM-NCK9SJ9H');
+  </script>
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />{gsc_tag}
