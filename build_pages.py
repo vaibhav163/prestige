@@ -13,7 +13,10 @@ import html
 import json
 import os
 import subprocess
+import sys
 from urllib.parse import quote
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from blog_bougainvillea import BLOG as _BOUGAINVILLEA_BLOG
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PHONE_DISPLAY = "+91 87997 56026"
@@ -328,6 +331,8 @@ BLOGS = [
         ]
     }
 ]
+
+BLOGS.insert(0, _BOUGAINVILLEA_BLOG)  # newest blog first (listing + home)
 
 FAVICON_DATA = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121A17'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23B08D57' stroke-width='2'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23E7CCA0'%3EP%3C/text%3E%3C/svg%3E"
 
@@ -1351,10 +1356,57 @@ def build_blogs():
         prefix = "../../"
         rel_projects = [p for p in PROJECTS if p["id"] in b["related_projects"]]
         rel_html = "\n".join(project_card_static(p, prefix) for p in rel_projects)
-        sections_html = "\n".join(
-            f"<h2>{e(h2)}</h2>\n" + "\n".join(f"<p>{e(para)}</p>" for para in paras)
-            for h2, paras in b["sections"]
-        )
+        def _block(para):
+            if isinstance(para, str):
+                return f"<p>{e(para)}</p>"
+            if "h2" in para:
+                return f"<h2>{e(para['h2'])}</h2>"
+            if "h3" in para:
+                return f"<h3>{e(para['h3'])}</h3>"
+            if "p" in para:
+                return f"<p>{e(para['p'])}</p>"
+            if "p_bold" in para:
+                return f"<p><strong>{e(para['p_bold'][0])}</strong>{e(para['p_bold'][1])}</p>"
+            if "cta_line" in para:
+                return (f'<p class="blog-docx-cta"><strong>{e(para["cta_line"])}</strong> '
+                        f'<a href="{PHONE_HREF}">{PHONE_DISPLAY}</a> | '
+                        f'<a href="https://wa.me/918799756026" target="_blank" rel="noopener">WhatsApp</a></p>')
+            if "link_line" in para:
+                return f'<p class="blog-docx-cta"><a href="{e(para["href"])}">{e(para["link_line"])}</a></p>'
+            if "img" in para:
+                return (f'<figure class="blog-figure"><img src="{prefix}{e(para["img"])}" width="1600" height="900" '
+                        f'loading="eager" decoding="async" alt="{e(para.get("alt", ""))}" />'
+                        f'<figcaption>{e(para.get("caption", ""))}</figcaption></figure>')
+            if "table" in para:
+                rows = para["table"]
+                head = "".join(f"<th>{e(c)}</th>" for c in rows[0])
+                body = "\n".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in rows[1:])
+                return f'<div class="blog-table-wrap"><table class="blog-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+            if "ul" in para:
+                return '<ul class="detail-highlights blog-list">' + "".join(f"<li>{e(i)}</li>" for i in para["ul"]) + "</ul>"
+            if "cta" in para:
+                proj = b["related_projects"][0] if b.get("related_projects") else "prestige-bougainvillea-gardens"
+                wa = WA_BASE + quote(f"Hi, I want details about Prestige Bougainvillea Gardens, Sector 150 Noida. ({para['cta']})")
+                return (f'<div class="blog-inline-cta"><strong>{e(para["cta"])}</strong>'
+                        f'<a class="btn btn-bronze btn-sm" href="{PHONE_HREF}">{PHONE_DISPLAY}</a>'
+                        f'<a class="btn btn-outline btn-sm" href="{wa}" target="_blank" rel="noopener">WhatsApp</a>'
+                        f'<button class="btn btn-outline btn-sm" type="button" data-open-enquiry data-enquiry-project="{e(proj)}" '
+                        f'data-enquiry-intent="{e(para["cta"])}">Enquire</button></div>')
+            if "html" in para:
+                return f"<p>{para['html']}</p>"
+            return ""
+        if b.get("verbatim_blocks"):
+            sections_html = "\n".join(_block(para) for para in b["verbatim_blocks"])
+        else:
+            sections_html = "\n".join(
+                f"<h2>{e(h2)}</h2>\n" + "\n".join(_block(para) for para in paras)
+                for h2, paras in b["sections"]
+            )
+        faqs = b.get("faqs", [])
+        faq_html = ""
+        if faqs and not b.get("verbatim_blocks"):
+            faq_html = '<h2>Frequently Asked Questions</h2>\n' + "\n".join(
+                f'<div class="faq-item"><h3>{e(q)}</h3><p>{e(a)}</p></div>' for q, a in faqs)
         schema_art = {
             "@context": "https://schema.org",
             "@graph": [
@@ -1380,6 +1432,29 @@ def build_blogs():
                 }
             ]
         }
+        if faqs:
+            schema_art["@graph"].append({
+                "@type": "FAQPage",
+                "mainEntity": [{"@type": "Question", "name": q,
+                                "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs],
+            })
+        takeaways_html = ""
+        if b.get("takeaways"):
+            takeaways_html = ('<div class="blog-takeaways"><h2>Key Takeaways</h2>'
+                              '<ul class="detail-highlights" style="margin:8px 0 0;">'
+                              + "".join(f"<li>{e(t)}</li>" for t in b["takeaways"]) + "</ul></div>")
+        cta_banner_html = ""
+        if not b.get("verbatim_blocks"):
+            cta_banner_html = f'''<div class="cta-banner" style="margin-top:34px;">
+          <div>
+            <h3>Need Verified Floor Plans or UP-RERA Links?</h3>
+            <p>Connect directly via phone or WhatsApp for honest NCR corridor guidance.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a class="btn btn-bronze" href="{PHONE_HREF}">{ICONS['phone']} {PHONE_DISPLAY}</a>
+            <button class="btn btn-ghost-light" type="button" data-open-enquiry data-enquiry-project="{e(b['related_projects'][0]) if b.get('related_projects') else 'prestige-bougainvillea-gardens'}" data-enquiry-intent="Article Consultation Request">Request Callback</button>
+          </div>
+        </div>'''
         art_out = f"""{head_html(b['seo_title'], b['seo_desc'], prefix, b['image'], schema_art, canonical_path="/blogs/"+b["slug"]+"/", og_type='article')}
 <body>
 {header_html(prefix, 'blogs')}
@@ -1397,30 +1472,18 @@ def build_blogs():
           <span>&middot; {e(b['read_time'])}</span>
         </div>
         <h1 class="subpage-title">{e(b['title'])}</h1>
-        <p class="subpage-lead">{e(b['excerpt'])}</p>
+        <p class="subpage-lead">{e(b.get('subtitle') or b['excerpt'])}</p>
       </div>
     </section>
 
     <article class="section">
       <div class="container blog-shell blog-prose">
         <img class="blog-hero-img" src="{prefix}{e(b['image'])}" width="1008" height="567" fetchpriority="high" alt="{e(b['image_alt'])}" />
-        <div class="blog-takeaways">
-          <h2>Key Takeaways</h2>
-          <ul class="detail-highlights" style="margin:8px 0 0;">
-            {''.join(f'<li>{e(t)}</li>' for t in b['takeaways'])}
-          </ul>
-        </div>
+        {f'<p class="blog-hero-caption">{e(b["hero_caption"])}</p>' if b.get("hero_caption") else ""}
+        {takeaways_html}
         {sections_html}
-        <div class="cta-banner" style="margin-top:34px;">
-          <div>
-            <h3>Need Verified Floor Plans or UP-RERA Links?</h3>
-            <p>Connect directly via phone or WhatsApp for honest NCR corridor guidance.</p>
-          </div>
-          <div class="cta-banner-actions">
-            <a class="btn btn-bronze" href="{PHONE_HREF}">{ICONS['phone']} {PHONE_DISPLAY}</a>
-            <button class="btn btn-ghost-light" type="button" data-open-enquiry data-enquiry-intent="Article Consultation Request">Request Callback</button>
-          </div>
-        </div>
+        {faq_html}
+        {cta_banner_html}
       </div>
     </article>
 
