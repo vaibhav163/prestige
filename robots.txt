@@ -3,11 +3,24 @@ Allow: /
 Allow: /projects/
 Allow: /blogs/
 Allow: /corridors/
+Allow: /prestige-projects-noida/
+Allow: /prestige-projects-greater-noida/
+Allow: /prestige-projects-indirapuram/
+Allow: /prestige-new-projects-ncr/
 Allow: /2-bhk-flats/
 Allow: /3-bhk-flats/
 Allow: /4-bhk-flats/
 Allow: /5-bhk-flats/
 Allow: /residential-projects/
 Allow: /commercial-projects/
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
 
 Sitemap: https://prestigeprojectindia.com/sitemap.xml
