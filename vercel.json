@@ -3,19 +3,13 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.prestigeprojectindia.com" }],
-      "destination": "https://prestigeprojectindia.com/:path*",
-      "permanent": true
-    },
-    {
       "source": "/index.html",
-      "destination": "https://prestigeprojectindia.com/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/:path+/index.html",
-      "destination": "https://prestigeprojectindia.com/:path+/",
+      "destination": "/:path+/",
       "permanent": true
     }
   ],
