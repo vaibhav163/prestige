@@ -3,6 +3,10 @@ Allow: /
 Allow: /projects/
 Allow: /blogs/
 Allow: /corridors/
+Allow: /prestige-projects-noida/
+Allow: /prestige-projects-greater-noida/
+Allow: /prestige-projects-indirapuram/
+Allow: /prestige-new-projects-ncr/
 Allow: /2-bhk-flats/
 Allow: /3-bhk-flats/
 Allow: /4-bhk-flats/
