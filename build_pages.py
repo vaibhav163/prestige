@@ -25,7 +25,10 @@ WA_BASE = "https://wa.me/918799756026?text="
 BASE_URL = "https://prestigeprojectindia.com"
 BASE_URL_PLACEHOLDER = BASE_URL  # legacy alias used in schema builders
 SITE_NAME = "Prestige Project India"
-LASTMOD = "2027-01-01"
+LASTMOD = "2027-01-02"
+ASSET_VER = "20270102"
+GTM_ID = "GTM-NCK9SJ9H"
+GTM_NOSCRIPT = f'  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
 
 # Load data directly from data.js (single source of truth)
 NODE_SCRIPT = r"""
@@ -276,7 +279,7 @@ BLOGS = [
         "image": "assets/proj-oakwood.jpg",
         "image_alt": "Contemporary limestone residential tower exterior illustrating UP-RERA registered NCR apartments",
         "title": "Verified UP-RERA Checklist Before Booking Any NCR Phase",
-        "seo_title": "UP-RERA Checklist for Prestige Projects (2026)",
+        "seo_title": "UP-RERA Checklist for Prestige Projects (2027)",
         "seo_desc": "Verify active UP-RERA numbers for Oakwood, Mulberry & Mayflower at The Prestige City Indirapuram vs pending pre-launch parcels in Noida & Gurugram.",
         "excerpt": "Distinguishing active registered phases like Oakwood, Mulberry & Mayflower from pre-launch pipeline disclosures.",
         "related_projects": ["oakwood-prestige-city", "mulberry-prestige-city", "mayflower-prestige-city"],
@@ -329,6 +332,70 @@ BLOGS = [
                 "Start by fixing your target handover horizon (2029 registered township vs. upcoming launch cycle) and total all-in budget including GST, stamp duty, and PLC. Call +91 87997 56026 or message on WhatsApp to request a clean side-by-side sheet."
             ])
         ]
+    },
+    {
+        "slug": "prestige-greater-noida-rera-status",
+        "tag": "RERA Fact-Check",
+        "date": "2027-01-02",
+        "read_time": "4 min read",
+        "image": "assets/corridor-aerial.jpg",
+        "image_alt": "Greater Noida Expressway aerial night view connecting Sector 150 Noida and Pari Chowk",
+        "title": "Prestige Projects in Greater Noida & Sigma 3: UP-RERA Status (2027)",
+        "seo_title": "Prestige Greater Noida & Sigma 3 RERA Status (2027)",
+        "seo_desc": "Fact-check on Prestige projects in Greater Noida & Sigma 3: UP-RERA status, nearest Noida Sector 150 & Indirapuram phases. Call 8799756026.",
+        "excerpt": "Separating Greater Noida / Sigma 3 pre-launch buzz from verified UP-RERA filings — plus the closest Prestige Group hubs in NCR.",
+        "related_projects": ["prestige-bougainvillea-gardens", "oakwood-prestige-city", "mulberry-prestige-city"],
+        "takeaways": [
+            "No active UP-RERA registration is currently confirmed directly inside Greater Noida Sigma 3 or on Yamuna Expressway for a Prestige residential launch.",
+            "Do not transfer booking or EOI money for any unverified parcel without confirming the exact UP-RERA registration ID on up-rera.in.",
+            "Buyers targeting the Greater Noida / Noida Expressway belt can evaluate Sector 150 (Bougainvillea Gardens) and Indirapuram NH-24 (Oakwood, Mulberry, Mayflower)."
+        ],
+        "sections": [
+            ("Why Buyers Are Searching for Prestige in Greater Noida", [
+                "Central Greater Noida — especially Sigma 3 near Pari Chowk and the Noida International Airport (Jewar) growth belt — has drawn strong attention from homebuyers and investors searching for Tier-1 developers.",
+                "Because local listings and social-media reels frequently mention a potential Prestige parcel in Sigma 3 or Omicron, buyers deserve a clear, RERA-first fact-check before making any enquiry payment."
+            ]),
+            ("Current UP-RERA Reality Check (January 2027)", [
+                "At present, there is no independently confirmed active UP-RERA registration directly for a Prestige residential project in Greater Noida West, Sigma 3, or along Yamuna Expressway. Treat third-party pre-launch posters strictly as unconfirmed market chatter unless a verifiable UP-RERA number appears on up-rera.in.",
+                "Before signing any Expression of Interest (EOI), request the official promoter name, sanctioned layout, plot number, and active state RERA certificate in writing."
+            ]),
+            ("Closest Verified & Active NCR Options to Compare", [
+                "Noida–Greater Noida Expressway (Sector 150): Prestige Bougainvillea Gardens sits on the southern expressway edge connecting directly into Greater Noida and the Yamuna Expressway corridor. Confirm latest UP-RERA filings directly on up-rera.in before booking.",
+                "NH-24 / Indirapuram Extn (The Prestige City): Three residential phases already display active UP-RERA registrations — Oakwood (UPRERAPRJ986134/04/2025), Mulberry (UPRERAPRJ470993/04/2025), and Mayflower (UPRERAPRJ430385/07/2025) — for buyers wanting immediate statutory clarity."
+            ])
+        ]
+    },
+    {
+        "slug": "oakwood-mulberry-mayflower-comparison",
+        "tag": "Phase Comparison",
+        "date": "2027-01-02",
+        "read_time": "4 min read",
+        "image": "assets/proj-oakwood.jpg",
+        "image_alt": "Contemporary high-rise limestone residential towers illustrating The Prestige City Indirapuram",
+        "title": "Oakwood vs Mulberry vs Mayflower at The Prestige City Indirapuram",
+        "seo_title": "Oakwood vs Mulberry vs Mayflower | Prestige City NCR",
+        "seo_desc": "Compare Oakwood, Mulberry & Mayflower at The Prestige City Indirapuram: UP-RERA IDs, 2-5 BHK configs & Nov 2029 timeline. Call 8799756026.",
+        "excerpt": "Side-by-side UP-RERA IDs, configurations, and indicative budgets across all three registered residential clusters on NH-24.",
+        "related_projects": ["oakwood-prestige-city", "mulberry-prestige-city", "mayflower-prestige-city"],
+        "takeaways": [
+            "All three residential clusters carry active UP-RERA registrations verifiable directly on up-rera.in.",
+            "Oakwood offers 2, 3 & 4 BHK (indicative ₹1.88 Cr* onwards); Mulberry covers 2, 3 & 4 BHK (indicative ₹2.43 Cr* onwards); Mayflower focuses on larger 3, 4 & 5 BHK layouts (indicative ₹3.10 Cr* onwards).",
+            "Final pricing varies by carpet area, floor rise, PLC, parking, GST, and stamp duty — always request the official cost sheet."
+        ],
+        "sections": [
+            ("Three Registered Clusters Inside One 62.5+ Acre Township", [
+                "Located along NH-24 (Delhi–Meerut Expressway) at Indirapuram Extn / Siddharth Vihar with fast access to Noida Electronic City (Sector 62/63), The Prestige City Indirapuram brings three separate UP-RERA registered residential phases:",
+                "Oakwood @ The Prestige City (UPRERAPRJ986134/04/2025, proposed completion Nov 2029), Mulberry @ The Prestige City (UPRERAPRJ470993/04/2025, proposed completion Nov 2029), and Mayflower @ The Prestige City (UPRERAPRJ430385/07/2025, proposed completion Nov 2029)."
+            ]),
+            ("Which Phase Fits Your Family Budget & Size?", [
+                "Choose Oakwood if you want the entry point into the integrated township across 2, 3 & 4 BHK layouts (indicative starting price listed at ₹1.88 Cr* onwards; verify live cost sheet).",
+                "Choose Mulberry if you prefer mid-tier 2, 3 & 4 BHK residences (indicative starting price listed at ₹2.43 Cr* onwards) and want to compare tower orientation and carpet-area efficiency.",
+                "Choose Mayflower if you are upgrading to larger 3, 4 & 5 BHK family residences (indicative starting price listed at ₹3.10 Cr* onwards) inside the same township ecosystem."
+            ]),
+            ("Next Step Before Shortlisting", [
+                "Always compare carpet area (not super area alone) across all three phases, check the latest availability and payment schedule, and verify each registration ID on up-rera.in. Call or WhatsApp +91 87997 56026 for a side-by-side comparison sheet."
+            ])
+        ]
     }
 ]
 
@@ -377,12 +444,12 @@ def header_html(prefix, active_nav=""):
     def nav_link(href, label, key):
         cls = ' class="active"' if active_nav == key else ''
         return f'<a href="{href}"{cls}>{label}</a>'
-    return f"""
+    return f"""{GTM_NOSCRIPT}
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="{prefix}index.html" class="brand" aria-label="Prestige Group — Home">
-        <img class="brand-logo" src="{prefix}assets/prestige-logo.svg" width="50" height="61" alt="Prestige Group Logo" />
+      <a href="/" class="brand" aria-label="Prestige Project India — Home">
+        <img class="brand-logo" src="{prefix}assets/prestige-logo.svg" width="50" height="61" alt="Prestige Project India Logo" />
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-title">Prestige Group</span>
@@ -390,13 +457,13 @@ def header_html(prefix, active_nav=""):
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
-        {nav_link(f'{prefix}index.html', 'Home', 'home')}
-        {nav_link(f'{prefix}projects/index.html', 'Projects', 'projects')}
-        {nav_link(f'{prefix}corridors/index.html', 'Corridors', 'corridors')}
-        {nav_link(f'{prefix}residential-projects/index.html', 'Residential', 'residential')}
-        {nav_link(f'{prefix}commercial-projects/index.html', 'Commercial', 'commercial')}
-        {nav_link(f'{prefix}blogs/index.html', 'Blogs', 'blogs')}
-        {nav_link(f'{prefix}index.html#compare', 'Compare', 'compare')}
+        {nav_link('/', 'Home', 'home')}
+        {nav_link('/projects/', 'Projects', 'projects')}
+        {nav_link('/corridors/', 'Corridors', 'corridors')}
+        {nav_link('/residential-projects/', 'Residential', 'residential')}
+        {nav_link('/commercial-projects/', 'Commercial', 'commercial')}
+        {nav_link('/blogs/', 'Blogs', 'blogs')}
+        {nav_link('/#compare', 'Compare', 'compare')}
         <a class="mobile-nav-phone" href="{PHONE_HREF}">{ICONS['phone']} {PHONE_DISPLAY}</a>
       </nav>
 
@@ -420,8 +487,8 @@ def footer_html(prefix):
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="{prefix}index.html" class="brand footer-brand" aria-label="Prestige Group — Home">
-            <img class="brand-logo" src="{prefix}assets/prestige-logo-light.svg" width="50" height="61" alt="Prestige Group Logo" loading="lazy" />
+          <a href="/" class="brand footer-brand" aria-label="Prestige Project India — Home">
+            <img class="brand-logo" src="{prefix}assets/prestige-logo-light.svg" width="50" height="61" alt="Prestige Project India Logo" loading="lazy" />
             <span class="brand-divider" aria-hidden="true"></span>
             <span class="brand-text">
               <span class="brand-title footer-brand-title">Prestige Group</span>
@@ -435,32 +502,32 @@ def footer_html(prefix):
         <nav aria-label="Featured projects">
           <p class="footer-heading">Featured Projects</p>
           <ul class="footer-links">
-            <li><a href="{prefix}projects/prestige-bougainvillea-gardens/index.html">Bougainvillea Gardens, Noida</a></li>
-            <li><a href="{prefix}projects/oakwood-prestige-city/index.html">Oakwood @ Prestige City</a></li>
-            <li><a href="{prefix}projects/mulberry-prestige-city/index.html">Mulberry @ Prestige City</a></li>
-            <li><a href="{prefix}projects/mayflower-prestige-city/index.html">Mayflower @ Prestige City</a></li>
-            <li><a href="{prefix}projects/prestige-raintree-park/index.html">Prestige Raintree Park, Bengaluru</a></li>
-            <li><a href="{prefix}projects/prestige-city-mulund/index.html">The Prestige City, Mulund</a></li>
-            <li><a href="{prefix}projects/prestige-city-hyderabad/index.html">The Prestige City, Hyderabad</a></li>
+            <li><a href="/projects/prestige-bougainvillea-gardens/">Bougainvillea Gardens, Noida</a></li>
+            <li><a href="/projects/oakwood-prestige-city/">Oakwood @ Prestige City</a></li>
+            <li><a href="/projects/mulberry-prestige-city/">Mulberry @ Prestige City</a></li>
+            <li><a href="/projects/mayflower-prestige-city/">Mayflower @ Prestige City</a></li>
+            <li><a href="/projects/prestige-raintree-park/">Prestige Raintree Park, Bengaluru</a></li>
+            <li><a href="/projects/prestige-city-mulund/">The Prestige City, Mulund</a></li>
+            <li><a href="/projects/prestige-city-hyderabad/">The Prestige City, Hyderabad</a></li>
           </ul>
         </nav>
 
         <nav aria-label="All website pages">
           <p class="footer-heading">Quick Links</p>
           <ul class="footer-links">
-            <li><a href="{prefix}index.html">Home</a></li>
-            <li><a href="{prefix}projects/index.html">All Projects</a></li>
-            <li><a href="{prefix}corridors/index.html">Key Corridors</a></li>
-            <li><a href="{prefix}index.html#compare">Compare Projects</a></li>
-            <li><a href="{prefix}blogs/index.html">Blogs &amp; Insights</a></li>
-            <li><a href="{prefix}index.html#legacy">Track Record</a></li>
-            <li><a href="{prefix}index.html#faq">FAQs</a></li>
-            <li><a href="{prefix}2-bhk-flats/index.html">2 BHK Flats</a></li>
-            <li><a href="{prefix}3-bhk-flats/index.html">3 BHK Flats</a></li>
-            <li><a href="{prefix}4-bhk-flats/index.html">4 BHK Flats</a></li>
-            <li><a href="{prefix}5-bhk-flats/index.html">5 BHK Flats</a></li>
-            <li><a href="{prefix}residential-projects/index.html">Residential Projects</a></li>
-            <li><a href="{prefix}commercial-projects/index.html">Commercial Projects</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/projects/">All Projects</a></li>
+            <li><a href="/corridors/">Key Corridors</a></li>
+            <li><a href="/#compare">Compare Projects</a></li>
+            <li><a href="/blogs/">Blogs &amp; Insights</a></li>
+            <li><a href="/#legacy">Track Record</a></li>
+            <li><a href="/#faq">FAQs</a></li>
+            <li><a href="/2-bhk-flats/">2 BHK Flats</a></li>
+            <li><a href="/3-bhk-flats/">3 BHK Flats</a></li>
+            <li><a href="/4-bhk-flats/">4 BHK Flats</a></li>
+            <li><a href="/5-bhk-flats/">5 BHK Flats</a></li>
+            <li><a href="/residential-projects/">Residential Projects</a></li>
+            <li><a href="/commercial-projects/">Commercial Projects</a></li>
           </ul>
         </nav>
 
@@ -595,13 +662,13 @@ def head_html(title, desc, prefix, og_image="assets/hero-sec150.jpg", schema_obj
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCK9SJ9H"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){{dataLayer.push(arguments);}}
-    gtag('js', new Date());
-    gtag('config', 'GTM-NCK9SJ9H');
-  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+  new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  }})(window,document,'script','dataLayer','{GTM_ID}');</script>
+  <!-- End Google Tag Manager -->
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />{gsc_tag}
@@ -629,14 +696,14 @@ def head_html(title, desc, prefix, og_image="assets/hero-sec150.jpg", schema_obj
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{prefix}styles.css?v=20270101" />{schema_block}
+  <link rel="stylesheet" href="{prefix}styles.css?v={ASSET_VER}" />{schema_block}
 </head>"""
 
 def project_card_static(p, prefix, is_lead=False):
     rera_icon = ICONS["shield_ok"] if p.get("reraVerified") else ICONS["clock"]
     rera_cls = "verified" if p.get("reraVerified") else "pending"
     priority_badge = '<span class="badge badge-priority">Featured</span>' if p["regionGroup"] == "ncr" and p.get("trending") else ""
-    url = f"{prefix}projects/{p['id']}/index.html"
+    url = f"/projects/{p['id']}/"
     return f"""
       <article class="project-card {'lead-card' if is_lead else ''}" data-card-corridor="{e(p['corridor'])}">
         <a class="project-media" href="{url}" aria-label="View {e(p['name'])} details">
@@ -681,7 +748,7 @@ def project_card_static(p, prefix, is_lead=False):
       </article>"""
 
 def blog_card_static(b, prefix):
-    url = f"{prefix}blogs/{b['slug']}/index.html"
+    url = f"/blogs/{b['slug']}/"
     return f"""
       <article class="insight-card">
         <a class="blog-card-media" href="{url}" aria-label="Read {e(b['title'])}">
@@ -708,11 +775,33 @@ def build_home():
         "@graph": [
             {
                 "@type": "WebSite",
+                "@id": f"{BASE_URL}/#website",
                 "name": SITE_NAME,
                 "url": f"{BASE_URL}/",
                 "description": "Independent channel-partner guide to Prestige Group residential, township, retail and commercial projects across India. Not the official Prestige website.",
                 "inLanguage": "en-IN",
-                "publisher": {"@type": "Organization", "name": SITE_NAME, "url": f"{BASE_URL}/", "telephone": "+91-8799756026", "logo": f"{BASE_URL}/android-chrome-512x512.png"}
+                "publisher": {"@id": f"{BASE_URL}/#organization"}
+            },
+            {
+                "@type": ["Organization", "RealEstateAgent"],
+                "@id": f"{BASE_URL}/#organization",
+                "name": SITE_NAME,
+                "url": f"{BASE_URL}/",
+                "telephone": "+91-8799756026",
+                "logo": f"{BASE_URL}/android-chrome-512x512.png",
+                "areaServed": [
+                    {"@type": "City", "name": "Noida"},
+                    {"@type": "City", "name": "Greater Noida"},
+                    {"@type": "City", "name": "Ghaziabad"},
+                    {"@type": "City", "name": "Gurugram"}
+                ],
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "telephone": "+91-8799756026",
+                    "contactType": "sales",
+                    "areaServed": "IN",
+                    "availableLanguage": ["en", "hi"]
+                }
             },
             {
                 "@type": "ItemList",
@@ -736,8 +825,8 @@ def build_home():
 
     blogs_html = "\n".join(blog_card_static(b, "") for b in BLOGS)
     out = f"""{head_html(
-        'Prestige Projects in Noida & Gurugram | Channel Partner',
-        'Prestige projects in Noida, Indirapuram, Gurugram, Bengaluru & Mumbai — 2, 3, 4 & 5 BHK flats, RERA status, price on request. Call 8799756026.',
+        'Prestige Projects Noida & NCR | Price & RERA Guide',
+        'Explore Prestige projects in Noida Sector 150, Indirapuram & Gurugram — 2, 3, 4 & 5 BHK flats, RERA status & floor plans. Call 8799756026.',
         '',
         'assets/hero-sec150.jpg',
         schema,
@@ -754,9 +843,9 @@ def build_home():
           <div class="hero-scrim"></div>
           <div class="container hero-slide-container">
             <div class="hero-content">
-              <div class="hero-eyebrow">Noida–Greater Noida Expy &middot; Sector 150</div>
-              <h1 class="hero-title">Bougainvillea Gardens</h1>
-              <p class="hero-subtitle">Prestige Group’s marquee ~15-acre low-density entry on the Noida Expressway — framed by 80%+ green sports-city vistas, Aqua Line access, and the Yamuna–Jewar Airport growth corridor.</p>
+              <div class="hero-eyebrow">Noida–Greater Noida Expy &middot; Sector 150 &middot; Indirapuram NH-24</div>
+              <h1 class="hero-title">Prestige Projects in Noida &amp; Sector 150</h1>
+              <p class="hero-subtitle">Featured: <strong>Prestige Bougainvillea Gardens</strong> — ~15-acre low-density residential enclave framed by 80%+ green vistas, Aqua Line access, and Yamuna–Jewar Airport connectivity.</p>
               <div class="hero-meta-row">
                 <span class="hero-chip status-prelaunch">Pre-Launch &middot; UP-RERA Pending</span>
                 <span class="hero-chip">~15 Acres</span>
@@ -765,7 +854,7 @@ def build_home():
               </div>
               <div class="hero-cta-row">
                 <button class="btn btn-bronze" type="button" data-open-enquiry data-enquiry-project="prestige-bougainvillea-gardens" data-enquiry-intent="Early Access & Price Sheet">Register Early Interest</button>
-                <a class="btn btn-ghost-light" href="projects/prestige-bougainvillea-gardens/index.html">Explore Project Page</a>
+                <a class="btn btn-ghost-light" href="/projects/prestige-bougainvillea-gardens/">Explore Project Page</a>
               </div>
             </div>
           </div>
@@ -783,7 +872,7 @@ def build_home():
         <form class="finder-card" id="finderForm" aria-label="Quick property finder">
           <div class="finder-field">
             <label for="finderSearch">Search Project or City</label>
-            <input class="finder-input" id="finderSearch" type="search" placeholder="e.g. Bougainvillea, Oakwood, Bengaluru, Mumbai..." />
+            <input class="finder-input" id="finderSearch" type="search" placeholder="Search project, sector or city..." />
           </div>
           <div class="finder-field">
             <label for="finderCorridor">City / Location</label>
@@ -844,7 +933,7 @@ def build_home():
             <h2 class="section-title" id="corridorsHeading">Key Growth Corridors</h2>
           </div>
           <p class="section-desc">
-            Explore major expressway and urban micro-markets with connectivity insights and verified RERA status. <a href="corridors/index.html" style="text-decoration:underline; font-weight:600; color:var(--obsidian);">Explore all corridors</a>
+            Explore major expressway and urban micro-markets with connectivity insights and verified RERA status. <a href="/corridors/" style="text-decoration:underline; font-weight:600; color:var(--obsidian);">Explore all corridors</a>
           </p>
         </div>
 
@@ -898,7 +987,7 @@ def build_home():
             <h2 class="section-title" id="catalogHeading">All Prestige Projects — NCR to Pan-India</h2>
           </div>
           <p class="section-desc">
-            Noida Expressway, NH-24 / Indirapuram, Gurugram, Bengaluru, Mumbai, Hyderabad, Chennai, and Goa. <a href="projects/index.html" style="text-decoration:underline; font-weight:600; color:var(--obsidian);">View all projects</a>
+            Noida Expressway, NH-24 / Indirapuram, Gurugram, Bengaluru, Mumbai, Hyderabad, Chennai, and Goa. <a href="/projects/" style="text-decoration:underline; font-weight:600; color:var(--obsidian);">View all projects</a>
           </p>
         </div>
         <div class="filter-bar">
@@ -954,12 +1043,12 @@ def build_home():
         </div>
         <nav aria-label="Project categories">
           <ul class="footer-links" style="columns:3; max-width:900px; font-size:16px; line-height:2;">
-            <li><a href="2-bhk-flats/index.html">2 BHK Flats</a></li>
-            <li><a href="3-bhk-flats/index.html">3 BHK Flats</a></li>
-            <li><a href="4-bhk-flats/index.html">4 BHK Flats</a></li>
-            <li><a href="5-bhk-flats/index.html">5 BHK Flats</a></li>
-            <li><a href="residential-projects/index.html">Residential Projects</a></li>
-            <li><a href="commercial-projects/index.html">Commercial Projects</a></li>
+            <li><a href="/2-bhk-flats/">2 BHK Flats</a></li>
+            <li><a href="/3-bhk-flats/">3 BHK Flats</a></li>
+            <li><a href="/4-bhk-flats/">4 BHK Flats</a></li>
+            <li><a href="/5-bhk-flats/">5 BHK Flats</a></li>
+            <li><a href="/residential-projects/">Residential Projects</a></li>
+            <li><a href="/commercial-projects/">Commercial Projects</a></li>
           </ul>
         </nav>
       </div>
@@ -973,7 +1062,7 @@ def build_home():
             <h2 class="section-title" id="insightsHeading">NCR Expressway Research Articles</h2>
           </div>
           <p class="section-desc">
-            Every guide lives on its own dedicated article page. <a href="blogs/index.html" style="text-decoration:underline; font-weight:600; color:var(--obsidian);">View all blogs</a>
+            Every guide lives on its own dedicated article page. <a href="/blogs/" style="text-decoration:underline; font-weight:600; color:var(--obsidian);">View all blogs</a>
           </p>
         </div>
         <div class="insights-grid reveal">{blogs_html}</div>
@@ -997,8 +1086,8 @@ def build_home():
   </main>
 {footer_html('')}
 {widgets_and_modals_html('prestige-bougainvillea-gardens')}
-  <script src="data.js?v=20270101" defer></script>
-  <script src="app.js?v=20270101" defer></script>
+  <script src="data.js?v={ASSET_VER}" defer></script>
+  <script src="app.js?v={ASSET_VER}" defer></script>
 </body>
 </html>
 """
@@ -1033,7 +1122,7 @@ def build_projects_index():
     <section class="subpage-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a><span class="sep">/</span><span aria-current="page">All Projects</span>
+          <a href="/">Home</a><span class="sep">/</span><span aria-current="page">All Projects</span>
         </nav>
         <div class="section-kicker" style="color:#E7CCA0;">Project Directory</div>
         <h1 class="subpage-title">Prestige Projects — NCR &amp; India</h1>
@@ -1076,7 +1165,7 @@ def build_projects_index():
   </main>
 {footer_html('../')}
 {widgets_and_modals_html('prestige-bougainvillea-gardens')}
-  <script src="../shared.js?v=20270101" defer></script>
+  <script src="../shared.js?v={ASSET_VER}" defer></script>
 </body>
 </html>
 """
@@ -1092,16 +1181,24 @@ def build_project_pages():
         if len(related) < 3:
             related += [x for x in PROJECTS if x["id"] != p["id"] and x not in related][:3 - len(related)]
 
-        title = f"{p['name']}, {p['microLocation'].split(',')[0]} — {', '.join(p['configs'][:3])} | Price & RERA"
-        if len(title) > 64:
-            title = f"{p['name']} — {', '.join(p['configs'][:3])} | Price & RERA"
-        if len(title) > 64:
-            title = f"{p['shortName']} — {', '.join(p['configs'][:3])} | Price & RERA"
-        price_txt = p['priceDisplay'] if 'On Request' in p['priceDisplay'] else f"indicative {p['priceDisplay']}"
-        rera_txt = f"RERA {p['reraNumber']}" if p.get('reraVerified') else "RERA status — verify on state RERA portal"
-        desc = f"{p['name']}, {p['microLocation']}: {', '.join(p['configs'])}, {price_txt}, {rera_txt}. Call {PHONE_DISPLAY}."
-        if len(desc) > 158:
-            desc = f"{p['name']}, {p['city']}: {', '.join(p['configs'])}, {price_txt}, {rera_txt}. Call {PHONE_DISPLAY}." 
+        if p["id"] == "prestige-bougainvillea-gardens":
+            title = "Prestige Bougainvillea Gardens Sec 150 Noida | Price & RERA"
+            desc = f"Prestige Bougainvillea Gardens in Sector 150, Noida Expressway — 2, 3 & 4 BHK residences, RERA verification & floor plans. Call {PHONE_DISPLAY}."
+        else:
+            title = f"{p['name']}, {p['microLocation'].split(',')[0]} — {', '.join(p['configs'][:3])} | Price & RERA"
+            if len(title) > 60:
+                title = f"{p['name']} — {', '.join(p['configs'][:3])} | Price & RERA"
+            if len(title) > 60:
+                title = f"{p['shortName']} — {', '.join(p['configs'][:2])} | Price & RERA"
+            if len(title) > 60:
+                title = f"{p['name']} | Price & RERA"
+            if len(title) > 60:
+                title = f"{p['shortName']} | Price & RERA"
+            price_txt = p['priceDisplay'] if 'On Request' in p['priceDisplay'] else f"indicative {p['priceDisplay']}"
+            rera_txt = f"RERA {p['reraNumber']}" if p.get('reraVerified') else "RERA status — verify on state RERA portal"
+            desc = f"{p['name']}, {p['microLocation']}: {', '.join(p['configs'])}, {price_txt}, {rera_txt}. Call {PHONE_DISPLAY}."
+            if len(desc) > 158:
+                desc = f"{p['name']}, {p['city']}: {', '.join(p['configs'])}, {price_txt}, {rera_txt}. Call {PHONE_DISPLAY}."
 
         schema = {
             "@context": "https://schema.org",
@@ -1170,8 +1267,8 @@ def build_project_pages():
     <section class="subpage-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="{prefix}index.html">Home</a><span class="sep">/</span>
-          <a href="{prefix}projects/index.html">Projects</a><span class="sep">/</span>
+          <a href="/">Home</a><span class="sep">/</span>
+          <a href="/projects/">Projects</a><span class="sep">/</span>
           <span aria-current="page">{e(p['shortName'])}</span>
         </nav>
         <div class="project-page-grid">
@@ -1180,7 +1277,7 @@ def build_project_pages():
               <span class="badge {status_badge_class(p['statusType'])}">{e(p['statusLabel'])}</span>
               <span class="badge badge-priority">{e(p['typeLabel'])}</span>
             </div>
-            <h1 class="subpage-title">{e(p['name'])}</h1>
+            <h1 class="subpage-title">{e(f"{p['name']} — {p['microLocation'].split(',')[0]}, {p['city']}" if p['id'] == 'prestige-bougainvillea-gardens' else p['name'])}</h1>
             <p class="subpage-lead" style="margin-bottom:18px;">{ICONS['pin']} {e(p['microLocation'])} &middot; {e(p['scale'])}</p>
             <div class="hero-cta-row">
               <button class="btn btn-bronze" type="button" data-open-enquiry data-enquiry-project="{e(p['id'])}" data-enquiry-intent="Get Cost Sheet — {e(p['shortName'])}">Unlock Cost Sheet</button>
@@ -1219,8 +1316,8 @@ def build_project_pages():
             <div class="content-card">
               <h2>Browse Similar Options</h2>
               <nav aria-label="Project categories"><ul class="footer-links" style="columns:2; line-height:2;">
-                {''.join(f'<li><a href="{prefix}{c["slug"]}/index.html">{e(c["name"])}</a></li>' for c in CATEGORIES if c["match"](p))}
-                <li><a href="{prefix}projects/index.html">All Prestige Projects</a></li>
+                {''.join(f'<li><a href="/{c["slug"]}/">{e(c["name"])}</a></li>' for c in CATEGORIES if c["match"](p))}
+                <li><a href="/projects/">All Prestige Projects</a></li>
               </ul></nav>
             </div>
 
@@ -1300,7 +1397,7 @@ def build_project_pages():
             <div class="section-kicker">Explore More</div>
             <h2 class="section-title">Related Prestige Projects</h2>
           </div>
-          <a class="btn btn-outline btn-sm" href="{prefix}projects/index.html">View All {len(PROJECTS)} Projects</a>
+          <a class="btn btn-outline btn-sm" href="/projects/">View All {len(PROJECTS)} Projects</a>
         </div>
         <div class="projects-grid">{rel_html}</div>
       </div>
@@ -1308,7 +1405,7 @@ def build_project_pages():
   </main>
 {footer_html(prefix)}
 {widgets_and_modals_html(p['id'])}
-  <script src="{prefix}shared.js?v=20270101" defer></script>
+  <script src="{prefix}shared.js?v={ASSET_VER}" defer></script>
 </body>
 </html>
 """
@@ -1338,22 +1435,27 @@ def build_blogs():
     <section class="subpage-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a><span class="sep">/</span><span aria-current="page">Blogs</span>
+          <a href="/">Home</a><span class="sep">/</span><span aria-current="page">Blogs</span>
         </nav>
         <div class="section-kicker" style="color:#E7CCA0;">Research &amp; Market Guides</div>
         <h1 class="subpage-title">NCR Expressway Blogs &amp; Buyer Guides</h1>
-        <p class="subpage-lead">In-depth, search-friendly articles explaining Sector 150 zoning, verified UP-RERA checks, and expressway corridor comparisons for Delhi NCR homebuyers.</p>
+        <p class="subpage-lead">In-depth, search-friendly articles explaining Sector 150 zoning, Greater Noida RERA status, Indirapuram township phase comparisons, and verified UP-RERA checks for Delhi NCR homebuyers.</p>
       </div>
     </section>
     <section class="section">
       <div class="container">
         <div class="insights-grid">{cards}</div>
+        <div class="content-card" style="margin-top:36px;">
+          <h2>Quick NCR Buyer Research Hub</h2>
+          <p>Before paying any booking or Expression of Interest (EOI) amount in Noida, Greater Noida, or Indirapuram, cross-check the project registration number directly on <strong>up-rera.in</strong>, compare carpet area against super built-up area, and review complete all-inclusive cost sheets including GST, PLC, parking, and stamp duty.</p>
+          <p>Explore our live directories: <a href="/projects/prestige-bougainvillea-gardens/" style="text-decoration:underline; font-weight:600;">Prestige Bougainvillea Gardens (Sector 150, Noida)</a> &middot; <a href="/3-bhk-flats/" style="text-decoration:underline; font-weight:600;">3 BHK Flats</a> &middot; <a href="/corridors/" style="text-decoration:underline; font-weight:600;">Noida, NH-24 &amp; Gurugram Corridors</a> &middot; <a href="/projects/" style="text-decoration:underline; font-weight:600;">All Projects</a>.</p>
+        </div>
       </div>
     </section>
   </main>
 {footer_html('../')}
 {widgets_and_modals_html('prestige-bougainvillea-gardens')}
-  <script src="../shared.js?v=20270101" defer></script>
+  <script src="../shared.js?v={ASSET_VER}" defer></script>
 </body>
 </html>
 """
@@ -1469,8 +1571,8 @@ def build_blogs():
     <section class="subpage-hero">
       <div class="container blog-shell">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="{prefix}index.html">Home</a><span class="sep">/</span>
-          <a href="{prefix}blogs/index.html">Blogs</a><span class="sep">/</span>
+          <a href="/">Home</a><span class="sep">/</span>
+          <a href="/blogs/">Blogs</a><span class="sep">/</span>
           <span aria-current="page">{e(b['tag'])}</span>
         </nav>
         <div class="blog-meta-bar">
@@ -1501,7 +1603,7 @@ def build_blogs():
             <div class="section-kicker">Mentioned Projects</div>
             <h2 class="section-title">Explore Individual Project Pages</h2>
           </div>
-          <a class="btn btn-outline btn-sm" href="{prefix}blogs/index.html">All Blogs</a>
+          <a class="btn btn-outline btn-sm" href="/blogs/">All Blogs</a>
         </div>
         <div class="projects-grid">{rel_html}</div>
       </div>
@@ -1509,7 +1611,7 @@ def build_blogs():
   </main>
 {footer_html(prefix)}
 {widgets_and_modals_html('prestige-bougainvillea-gardens')}
-  <script src="{prefix}shared.js?v=20270101" defer></script>
+  <script src="{prefix}shared.js?v={ASSET_VER}" defer></script>
 </body>
 </html>
 """
@@ -1573,7 +1675,7 @@ def build_corridors_page():
     <section class="subpage-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="{prefix}index.html">Home</a><span class="sep">/</span><span aria-current="page">Corridors</span>
+          <a href="/">Home</a><span class="sep">/</span><span aria-current="page">Corridors</span>
         </nav>
         <div class="section-kicker" style="color:#E7CCA0;">Location Overview</div>
         <h1 class="subpage-title">Noida, Yamuna, NH-24 &amp; Gurugram Corridors</h1>
@@ -1649,7 +1751,7 @@ def build_corridors_page():
   </main>
 {footer_html(prefix)}
 {widgets_and_modals_html('prestige-bougainvillea-gardens')}
-  <script src="{prefix}shared.js?v=20270101" defer></script>
+  <script src="{prefix}shared.js?v={ASSET_VER}" defer></script>
 </body>
 </html>
 """
@@ -1694,7 +1796,7 @@ def build_category_pages():
             <p>No Prestige Group project on this website currently matches {e(cat['name'])}. Register your requirement and we will alert you when a matching launch is announced.</p>
             <button class="btn btn-bronze" type="button" data-open-enquiry data-enquiry-intent="{e(cat['name'])} — Launch Alert">Register Requirement</button></div>'''
         other_links = "\n".join(
-            f'<li><a href="{prefix}{c["slug"]}/index.html">{e(c["name"])}</a></li>'
+            f'<li><a href="/{c["slug"]}/">{e(c["name"])}</a></li>'
             for c in CATEGORIES if c["slug"] != cat["slug"])
         faq_html = "\n".join(f"""
           <div class="faq-item {'open' if idx == 0 else ''}">
@@ -1710,8 +1812,11 @@ def build_category_pages():
             {"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
         ]}
-        title = f"{cat['name']} | Prestige Group Projects — Price & RERA"
-        desc = f"{len(matches)} Prestige Group {cat['name'].lower()} options with location, configuration, indicative price / Price on Request and RERA status. Enquire on {PHONE_DISPLAY}."
+        title = f"{cat['name']} | Prestige Group — Price & RERA" if len(f"{cat['name']} | Prestige Group Projects — Price & RERA") > 60 else f"{cat['name']} | Prestige Group Projects — Price & RERA"
+        cat_label = cat['name'] if 'BHK' in cat['name'] else cat['name'].lower()
+        desc = f"{len(matches)} Prestige Group {cat_label} options with Noida, NCR & India locations, indicative price / Price on Request & RERA status. Call {PHONE_DISPLAY}."
+        if len(desc) > 158:
+            desc = f"{len(matches)} Prestige Group {cat_label} options with location, indicative price / Price on Request & RERA status. Call {PHONE_DISPLAY}."
         og_img = matches[0]["image"] if matches else "assets/hero-sec150.jpg"
         selected = matches[0]["id"] if matches else "prestige-bougainvillea-gardens"
         out = f"""{head_html(title, desc, prefix, og_img, schema, canonical_path='/' + cat['slug'] + '/')}
@@ -1721,7 +1826,7 @@ def build_category_pages():
     <section class="subpage-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="{prefix}index.html">Home</a><span class="sep">/</span><span aria-current="page">{e(cat['name'])}</span>
+          <a href="/">Home</a><span class="sep">/</span><span aria-current="page">{e(cat['name'])}</span>
         </nav>
         <div class="section-kicker" style="color:#E7CCA0;">Prestige Group Projects</div>
         <h1 class="subpage-title">{e(cat['name'])}</h1>
@@ -1746,8 +1851,8 @@ def build_category_pages():
           <h2 class="section-title">Explore Other Categories</h2>
         </div></div>
         <nav aria-label="Project categories"><ul class="footer-links" style="columns:2; max-width:640px;">{other_links}
-          <li><a href="{prefix}projects/index.html">All Projects</a></li>
-          <li><a href="{prefix}blogs/index.html">Blogs &amp; Buyer Guides</a></li>
+          <li><a href="/projects/">All Projects</a></li>
+          <li><a href="/blogs/">Blogs &amp; Buyer Guides</a></li>
         </ul></nav>
         <div class="section-head" style="margin-top:48px;"><div>
           <div class="section-kicker">Common Questions</div>
@@ -1759,7 +1864,7 @@ def build_category_pages():
   </main>
 {footer_html(prefix)}
 {widgets_and_modals_html(selected)}
-  <script src="{prefix}shared.js?v=20270101" defer></script>
+  <script src="{prefix}shared.js?v={ASSET_VER}" defer></script>
 </body>
 </html>
 """
@@ -1807,6 +1912,9 @@ def build_sitemap_and_robots():
         "robots.txt",
         "User-agent: *\nAllow: /\nAllow: /projects/\nAllow: /blogs/\nAllow: /corridors/\n"
         + "".join(f"Allow: /{c['slug']}/\n" for c in CATEGORIES)
+        + "\nUser-agent: OAI-SearchBot\nAllow: /\n"
+        + "\nUser-agent: Claude-SearchBot\nAllow: /\n"
+        + "\nUser-agent: PerplexityBot\nAllow: /\n"
         + f"\nSitemap: {BASE_URL}/sitemap.xml\n"
     )
 

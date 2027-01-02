@@ -11,6 +11,22 @@
   const PHONE_DISPLAY = '+91 87997 56026';
   const PHONE_HREF = 'tel:+918799756026';
   const WA_BASE = 'https://wa.me/918799756026?text=';
+  // Configure Formspree / Google Apps Script webhook URL here to persist 100% of form leads
+  const LEAD_WEBHOOK_URL = window.LEAD_WEBHOOK_URL || '';
+
+  function trackEvent(eventName, params = {}) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...params });
+  }
+
+  function sendLeadWebhook(payload) {
+    if (!LEAD_WEBHOOK_URL) return;
+    fetch(LEAD_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  }
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
@@ -134,6 +150,13 @@
         noteText ? `Note: ${noteText}` : ''
       ].filter(Boolean).join('\n');
 
+      trackEvent('lead_form_submit', {
+        project_name: projText,
+        configuration: cfgText,
+        page_path: location.pathname
+      });
+      sendLeadWebhook({ name, phone, project: projText, config: cfgText, note: noteText, page: location.href, ts: new Date().toISOString() });
+
       const box = resultContainerSel ? $(resultContainerSel) : form.parentElement;
       if (box) {
         box.innerHTML = `
@@ -145,7 +168,7 @@
               <a class="btn btn-whatsapp" href="${buildWaLink(waText)}" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
               <a class="btn btn-primary" href="${PHONE_HREF}">Call ${PHONE_DISPLAY}</a>
             </div>
-            <p class="form-note" style="margin-top:14px;">Preview mode stores no data on any external server.</p>
+            <p class="form-note" style="margin-top:14px;">For instant priority response, tap Send on WhatsApp or call ${PHONE_DISPLAY}.</p>
           </div>
         `;
       }
@@ -201,6 +224,7 @@
       const msg = ($('#waMessageInput')?.value || '').trim();
       const prefix = pageProj ? `Hi, I'm enquiring about ${pageProj}.\n` : 'Hi, I would like Prestige project details.\n';
       window.open(buildWaLink(prefix + (msg || 'Please share floor plans, price sheet & RERA details.')), '_blank', 'noopener,noreferrer');
+      trackEvent('whatsapp_click', { source: 'wa_widget', page_path: location.pathname });
       toggleWaPopup(false);
       showToast('Opening WhatsApp chat...');
     });
@@ -257,6 +281,14 @@
 
   /* ---------- FAQ Accordion ---------- */
   document.addEventListener('click', (e) => {
+    const telLink = e.target.closest('a[href^="tel:"]');
+    if (telLink) {
+      trackEvent('phone_click', { page_path: location.pathname });
+    }
+    const waLink = e.target.closest('a[href^="https://wa.me/"]');
+    if (waLink) {
+      trackEvent('whatsapp_click', { source: 'link', page_path: location.pathname });
+    }
     const gTile = e.target.closest('.gallery-tile');
     if (gTile) {
       openLb(gTile);
@@ -349,16 +381,17 @@
     });
   }
 
-  /* ---------- Popup Cadence: 5s Initial + 90s Recurring ---------- */
+  /* ---------- Popup Cadence: 40s Once Per Session ---------- */
   function triggerPopup() {
     if (popupSubmitted || $$('.modal-backdrop.open').length || isWaOpen()) return;
+    try {
+      if (sessionStorage.getItem('prestige_popup_seen') === '1') return;
+      sessionStorage.setItem('prestige_popup_seen', '1');
+    } catch (_) {}
     openEnquiry(document.body.dataset.projectName || '', 'Get Price Sheet');
   }
 
-  setTimeout(() => {
-    triggerPopup();
-    recurringTimer = setInterval(triggerPopup, 90000);
-  }, 5000);
+  setTimeout(triggerPopup, 40000);
 
   /* ---------- Scroll Reveal ---------- */
   const reveals = $$('.reveal');

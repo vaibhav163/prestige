@@ -16,9 +16,9 @@ const CONTACT = {
 const HERO_SLIDES = [
   {
     id: 'sec150',
-    eyebrow: 'Noida–Greater Noida Expressway · Sector 150',
-    title: 'Bougainvillea Gardens',
-    subtitle: 'Prestige Group’s marquee ~15-acre low-density entry on the Noida Expressway — framed by 80%+ green sports-city vistas, Aqua Line access, and the Yamuna–Jewar Airport growth corridor.',
+    eyebrow: 'Noida–Greater Noida Expressway · Sector 150 · Indirapuram NH-24',
+    title: 'Prestige Projects in Noida & Sector 150',
+    subtitle: 'Featured: Prestige Bougainvillea Gardens — ~15-acre low-density residential enclave framed by 80%+ green vistas, Aqua Line access, and Yamuna–Jewar Airport connectivity.',
     status: 'Pre-Launch · UP-RERA Pending',
     statusType: 'prelaunch',
     meta: ['~15 Acres', '2, 3 & 4 BHK', 'Indicative ₹1.45 Cr+'],
@@ -49,7 +49,7 @@ const HERO_SLIDES = [
     statusType: 'neutral',
     meta: ['CRISIL DA1+ Builder', '320+ Delivered', '220M+ Sq. Ft.'],
     primaryAction: { label: 'Request Brochure & Pricing', projectId: 'prestige-bougainvillea-gardens', intent: 'Get Latest Price Sheet & Brochure' },
-    secondaryAction: { label: 'Explore Corridors', scrollTo: 'corridors/index.html' },
+    secondaryAction: { label: 'Explore Corridors', scrollTo: '/corridors/' },
     image: 'assets/corridor-aerial.jpg',
     caption: 'Greater Noida Expressway · Real Photo'
   }

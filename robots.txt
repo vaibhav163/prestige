@@ -10,4 +10,13 @@ Allow: /5-bhk-flats/
 Allow: /residential-projects/
 Allow: /commercial-projects/
 
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://prestigeprojectindia.com/sitemap.xml
